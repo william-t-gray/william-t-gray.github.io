@@ -23,11 +23,9 @@ Before I took on this project, there had not been any major updates to [tep.org]
 Throughout the project I completed **20 of 20 pre-launch requirements**, and so far **1 of 2 post-launch requirements**, while still actively updating and maintaining the website.
 
 ### My contribution
-I was the sole web developer for this rebuild; members of the website committee assisted with page content. I rebuilt the website's entire navigation layout, home page, staff and council pages, and several other migrated pages. I also built new pages such as the article hub, which houses articles written by brothers and about the fraternity. I connected the donation pages to the fraternity's Stripe account, and connected the website to a CMS so staff can update frequently changing pages such as newsletters, staff updates, and articles.
+I was the sole web developer for this rebuild; members of the website committee assisted with page content. I rebuilt the website's entire navigation layout, home page, staff and council pages, and several other migrated pages. I used Claude Code to build new pages such as the article hub, which houses articles written by brothers about the national fraternity and local chapters. I connected the donation pages to the fraternity's Stripe account, connected each form to Netlify's native form handling so it is forwarded to the right staff member based on the type of form submitted, and connected the website to a CMS so staff can update frequently changing pages such as newsletters, staff updates, and articles.
 
 ### Design and technology
-I completed this rebuild with the assistance of generative AI (ChatGPT and Claude Code).
-
 | Layer | Tool | Why I chose it |
 |---|---|---|
 | Framework | Astro 7, CSS, JavaScript | Fast-loading static pages; articles are Markdown files rendered through one layout page, so each gets its own page |
@@ -38,10 +36,16 @@ I completed this rebuild with the assistance of generative AI (ChatGPT and Claud
 | Images | Flickr API | The fraternity already had a Flickr account, and the developer tools make API setup easy |
 | Video | Vimeo | Embedded videos |
 | Map | Leaflet | Open source, with no API billing |
+| AI assistance | Claude Code, ChatGPT | The best model for the job switched between the two; most of the project was completed with Claude's Opus model in Claude Code, which I was most familiar with |
 
 **Workflow.** At the start of the project I was given a packet of 22 updates, additions, and architectural changes the fraternity wanted. I turned those into a roadmap with four parts: layout changes & page creation, content addition/migration & page updates, styling changes, and post-launch changes. I met weekly with the website committee to review what I had finished since the last meeting, what I planned to finish before the next one, and whether they wanted anything reprioritized.
 
 I designed each page with paper-and-pencil mockups first, then used AI to code the page I designed. For more complex pages, I followed a set process: define the task, draft a prompt for the AI model, set parameters that prevent the model from changing files it doesn't need or pushing updates without permission, audit the prompt before running it, run the model, then review the result and push only if clean.
+
+**Key workflows.** The site is built around three workflows:
+- **Form submission:** a user selects and submits a form, Netlify sorts it by form type, and it is delivered to the right staff member's email.
+- **Donations:** a user goes to tep.org/donate, enters payment information, and submits; Stripe processes the payment and sends the donor an automated thank-you email.
+- **CMS updates:** a staff member logs into Pages CMS, edits an article, newsletter, or staff page in a content branch, checks the change on a Netlify test site, and then the content branch is merged into the main branch on GitHub to publish it.
 
 ### Evidence
 
@@ -104,9 +108,9 @@ I designed each page with paper-and-pencil mockups first, then used AI to code t
 - Change branding/crest depending on which page is loaded
 
 **Sprint D: Post-Launch (1/2)**
-- Create a CMS for easy updating ✅
+- Create a CMS for easy updating (complete)
 
-- Create a login page so certain pages are accessible only to verified brothers ⚠️ *Incomplete feature*
+- Create a login page so certain pages are accessible only to verified brothers (*incomplete feature*)
 
 
 
@@ -175,7 +179,7 @@ This was a solo project, and unlike tep.org, I had no outside guidance on what t
   <br><em>Figure 7: Rough flowchart of how the application should work</em>
 </p>
 
-> **Incomplete features and known gaps.** Peazy is a working prototype that runs locally against seeded test data and was never deployed. The biggest product gap is quoting: the backend route for creating and accepting quotes exists, but no screen calls it yet, so the full lifecycle (lead → quote → customer → recurring visits → invoice → paid) has never been tested end to end. "Send invoice" only updates the invoice's status and doesn't generate a PDF or send an email, and payments are marked by hand rather than through Stripe. The API routes don't have error handling yet, so a failed request can leave a dashboard section stuck on "Loading…". There are no automated tests, and the login password is stored in plaintext, which I'd replace with a bcrypt hash before any real deployment. A mobile field app, inventory tracking, and a script to set up a separate copy for each new business were set aside as later-version features.
+> **Incomplete features and known gaps.** Peazy is a working prototype that runs locally against seeded test data and was never deployed. It has several incomplete items, the biggest product gap being quoting: the backend route for creating and accepting quotes exists, but no screen calls it yet, so the full lifecycle (lead → quote → customer → recurring visits → invoice → paid) has never been tested end to end. There is no PDF generation or email when the "Send invoice" button is pressed; it only updates the invoice's status, and payments are marked by hand rather than through Stripe. The API routes don't have error handling yet, so a failed request can leave a dashboard section stuck. The login password is currently stored in plaintext; it would be hashed before any type of deployment. A mobile field app, inventory tracking, and a script to set up a separate copy for each new business were set aside as later-version features.
 
 ### Results and reflection
 This project started with me asking a friend what he wished he had to save time, and it became a passion project. It evolved from a simple invoice generator into a way to track customers through the full customer lifecycle. It ended up as a proof of concept rather than a usable CRM: the friend I designed it for went with another software product, and I put the project away.
