@@ -108,7 +108,7 @@ I designed each page with paper-and-pencil mockups first, then used AI to code t
 
 - Create a login page so certain pages are accessible only to verified brothers ⚠️ *Incomplete feature*
 
-</details>
+
 
 *The production code belongs to the organization, so it isn't published here.*
 
