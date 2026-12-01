@@ -60,33 +60,52 @@ I designed each page with paper-and-pencil mockups first, then used AI to code t
 
 **Sprint A: Structural/Layout Changes & Page Creation (10/10)**
 - Add dual nav bar: top (navigates externally) and bottom (navigates internally)
+
 - Create test mockups for new layout
+
 - Create an article hub
+
 - Add Shop to top nav bar
+
 - Change Refer A Brother to a one-page submission
+
 - Regroup nav headers into user-focused sections (Parent vs. Alumni vs. Student resources)
+
 - Add an article section for announcements on the home page
+
 - Add "Why Join a Fraternity"
+
 - Add "Why Join TEΦ" pages
+
 - Add Actives pages
 
 **Sprint B: Content Addition and Page Updates (6/6)**
 - Convert Mission Statement to include a mission and a vision
+
 - Prominent Alumni page
+
 - Update Health & Safety
+
 - Add images to the home page
+
 - Add an interactive map for chapter locations
+
 - Migrate content from old website
 
 **Sprint C: Styling Finishes (5/5)**
 - Update tagline
+
 - Add light and dark mode
+
 - Break down the About section into more sections
+
 - Convert contact information to on-page text rather than just an email hyperlink
+
 - Change branding/crest depending on which page is loaded
 
 **Sprint D: Post-Launch (1/2)**
 - Create a CMS for easy updating ✅
+
 - Create a login page so certain pages are accessible only to verified brothers ⚠️ *Incomplete feature*
 
 </details>
