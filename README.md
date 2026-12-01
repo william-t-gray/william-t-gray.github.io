@@ -55,8 +55,8 @@ I designed each page with paper-and-pencil mockups first, then used AI to code t
   <br><em>Figure 2: Final home page of tep.org</em>
 </p>
 
-<details>
-<summary><strong>Roadmap: sprint tasks and completion</strong></summary>
+
+**Roadmap: sprint tasks and completion**
 
 **Sprint A: Structural/Layout Changes & Page Creation (10/10)**
 - Add dual nav bar: top (navigates externally) and bottom (navigates internally)
